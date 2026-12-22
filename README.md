@@ -84,6 +84,36 @@ RUN_LIVE=1 uv run python tests/live_smoke.py      # against local oMLX
 
 Live smoke exercises WAV/PCM/MP3 buffered + streamed TTS, cross-language routing (OmniVoice en + Voxtral fr), `/voices`, and STT conversion on mp3/wav round trips.
 
-## Deployment (macstudio)
+## Deployment (macstudio, launchd)
 
-Suggested service unit: launchd plist running `uv run --frozen --no-sync python -m omlx_audio_proxy` in the repo directory (or `.venv/bin/python -m omlx_audio_proxy` after `uv sync`), with `OMLX_BASE_URL=http://127.0.0.1:8001/v1` (API key can come from `~/.omlx/settings.json` or the plist env), plus a Caddy vhost reverse-proxying to `127.0.0.1:9091`. Not wired up yet; this repo only provides the app.
+Prerequisites on the host: `uv sync` has been run once in the repo directory (venv at `.venv/`), `ffmpeg` is installed (`/opt/homebrew/bin/ffmpeg`), and oMLX is running on `http://127.0.0.1:8001/v1`. The oMLX API key is read from `~/.omlx/settings.json` automatically (the plist sets `HOME` so the lookup works), or set `OMLX_API_KEY` in the plist's `EnvironmentVariables`.
+
+A sample LaunchDaemon plist is provided: `com.omlx_audio_proxy.plist`. It runs `.venv/bin/python -m omlx_audio_proxy` as `florian`, from `/Users/florian/omlx-audio-proxy`, listening on `127.0.0.1:9091`, writing logs to the repo directory. Edit paths if the repo lives elsewhere.
+
+Install and load:
+
+```bash
+sudo cp /Users/florian/omlx-audio-proxy/com.omlx_audio_proxy.plist /Library/LaunchDaemons/
+sudo chown root:wheel /Library/LaunchDaemons/com.omlx_audio_proxy.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/com.omlx_audio_proxy.plist
+```
+
+Stop / restart:
+
+```bash
+sudo launchctl bootout system/com.omlx_audio_proxy
+sudo launchctl bootstrap system /Library/LaunchDaemons/com.omlx_audio_proxy.plist
+```
+
+Health check: `curl -s http://127.0.0.1:9091/health`.
+
+Expose it on the LAN with a Caddy vhost (same pattern as the other macstudio services):
+
+```
+tts.macstudio.lan {
+    tls /etc/ssl/certs/_wildcard.macstudio.lan.pem /etc/ssl/certs/_wildcard.macstudio.lan-key.pem
+    reverse_proxy localhost:9091
+}
+```
+
+Then point Hermes (`tts.openai.base_url` / `stt.openai.base_url`) or any OpenAI-compatible client at `https://tts.macstudio.lan/v1`.

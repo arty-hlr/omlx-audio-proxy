@@ -5,3 +5,5 @@ __pycache__/
 proxy.log
 proxy_error.log
 .env
+omlx_audio_proxy.log
+omlx_audio_proxy_error.log

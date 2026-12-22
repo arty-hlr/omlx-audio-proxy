@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.omlx_audio_proxy</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/florian/omlx-audio-proxy/.venv/bin/python</string>
+        <string>-m</string>
+        <string>omlx_audio_proxy</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/florian/omlx-audio-proxy</string>
+    <key>UserName</key>
+    <string>florian</string>
+    <key>GroupName</key>
+    <string>staff</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>HOME</key>
+        <string>/Users/florian</string>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>OMLX_BASE_URL</key>
+        <string>http://127.0.0.1:8001/v1</string>
+        <key>HOST</key>
+        <string>127.0.0.1</string>
+        <key>PORT</key>
+        <string>9091</string>
+        <key>VOICES_FILE</key>
+        <string>/Users/florian/omlx-audio-proxy/voices.yaml</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>/Users/florian/omlx-audio-proxy/omlx_audio_proxy.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/florian/omlx-audio-proxy/omlx_audio_proxy_error.log</string>
+</dict>
+</plist>
