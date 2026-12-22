@@ -1,0 +1,34 @@
+# Voice registry for omlx-audio-proxy.
+# A voice entry has a `default` target and optional per-language `languages` overrides.
+# Target keys: model (required), voice (optional backend preset name), ref_audio +
+# ref_text/ref_text_file (voice cloning), language, instructions, speed, temperature,
+# top_k, top_p, repetition_penalty, max_tokens, cfg_scale.
+
+default_voice: sky
+
+stt:
+  # Used when /v1/audio/transcriptions omits `model`.
+  default_model: Qwen3-ASR-1.7B-8bit
+
+voices:
+  sky:
+    default:
+      model: OmniVoice-bfloat16
+      ref_audio: /Users/florian/audio_models/sky/sky.wav
+      # ref_text_file: assets/sky/ref_text.txt  # alternative to inline ref_text
+      ref_text: >-
+        Welcome to the presentation. Today, we will explore the latest
+        advancements in digital technology.
+    languages:
+      # Example: native Voxtral presets for languages it covers (no ref needed).
+      de:
+        model: Voxtral-4B-TTS-2603-mlx-4bit
+        voice: neutral_male
+      fr:
+        model: Voxtral-4B-TTS-2603-mlx-4bit
+        voice: fr_male
+      # Example: another OmniVoice clone for a different language.
+      # es:
+      #   model: OmniVoice-bfloat16
+      #   ref_audio: /Users/florian/audio_models/sky/sky-es.wav
+      #   ref_text_file: assets/sky/es.txt
